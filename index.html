@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BN Accordeur — accordeur de guitare</title>
+<title>Grandma's Tuner — accordeur de guitare</title>
 <meta name="description" content="Accordeur de guitare chromatique, sans publicité, fonctionne hors-ligne.">
 <meta name="theme-color" content="#0b0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BN Accordeur">
+<meta name="apple-mobile-web-app-title" content="Grandma's Tuner">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
@@ -99,7 +99,7 @@
     <div class="gate-logo" aria-hidden="true">
       <svg viewBox="0 0 64 64"><path d="M22 8v22a10 10 0 0 0 20 0V8" /><path d="M32 40v16"/><circle cx="32" cy="58" r="4"/></svg>
     </div>
-    <h1>BN Accordeur</h1>
+    <h1>Grandma's Tuner</h1>
     <p>Accordeur de guitare chromatique. Pas de pub, pas de compte, fonctionne hors-ligne.</p>
     <button id="gateBtn" class="mic-btn" type="button">Autoriser le micro</button>
     <button id="gateSkip" class="gate-skip" type="button">Continuer sans micro</button>
@@ -148,6 +148,16 @@
     </fieldset>
 
     <p class="sheet-foot">Astuce : joue une seule corde à la fois, à mi-manche de la caisse, dans un endroit calme.</p>
+  </form>
+</dialog>
+
+<dialog id="grandmaDlg" class="grandma" aria-labelledby="grandmaTitle">
+  <form method="dialog" class="grandma-card">
+    <!-- Pour mettre une vraie photo : remplacer img/grandma.svg (ou changer le src). -->
+    <img class="grandma-pic" src="./img/grandma.svg" alt="Mamie aux cheveux blancs qui lève le pouce" width="240" height="240">
+    <h2 id="grandmaTitle">Bravo !</h2>
+    <p>Les six cordes sont justes. Mamie est fière de toi.</p>
+    <button class="mic-btn" value="close">Merci mamie !</button>
   </form>
 </dialog>
 

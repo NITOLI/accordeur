@@ -5,7 +5,7 @@
 // Le dessin est décrit dans un repère de 64 unités, identique au viewBox de
 // icons/favicon.svg : les deux doivent rester la même image.
 //
-//   cadran en haut (l'app est un accordeur) + « BN » en dessous, en monoline
+//   cadran en haut (l'app est un accordeur) + « GT » (Grandma's Tuner) en dessous, en monoline
 //   à bouts ronds, comme l'aiguille et les graduations de l'interface.
 import { deflateSync } from 'node:zlib';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -25,20 +25,27 @@ export const ART = {
   cornerRadius: 14,
   dial: { cx: 32, cy: 30, r: 17.5, width: 5.2, sweep: 64, greenSweep: 17 },
   // trait à 0,16 de la hauteur de capitale : assez gras pour tenir en 32 px,
-  // assez fin pour que les contrepoinçons du B restent des trous.
+  // assez fin pour que l'ouverture du G reste lisible.
   letter: { width: 3.6, top: 31.2, bottom: 52.2 },
-  b: { x: 18.35, waist: 41.2, upper: { rx: 8.4 }, lower: { rx: 9.2 } },
-  n: { left: 34.15, right: 45.65 },
+  // G : ellipse ouverte en haut à droite (`open` degrés au-dessus de
+  // l'horizontale), refermée par une barre qui rentre jusqu'à `bar`.
+  g: { cx: 22.7, rx: 6.5, open: 40, bar: 23.4 },
+  t: { left: 36.8, right: 47.8 },
 };
 
-/** Points d'un demi-cercle droit (haut -> bas), pour les panses du B. */
-function bowl(x, yTop, yBottom, rx) {
-  const ey = (yTop + yBottom) / 2;
-  const ry = (yBottom - yTop) / 2;
-  return Array.from({ length: 15 }, (_, i) => {
-    const t = -Math.PI / 2 + (i / 14) * Math.PI;
-    return [x + rx * Math.cos(t), ey + ry * Math.sin(t)];
+/** Le G : arc de l'ouverture jusqu'au milieu droit (sens anti-horaire), puis la barre. */
+function gPoints() {
+  const { letter: L, g } = ART;
+  const cy = (L.top + L.bottom) / 2;
+  const ry = (L.bottom - L.top) / 2;
+  const from = (-g.open * Math.PI) / 180;
+  const to = -2 * Math.PI;
+  const pts = Array.from({ length: 41 }, (_, i) => {
+    const t = from + (i / 40) * (to - from);
+    return [g.cx + g.rx * Math.cos(t), cy + ry * Math.sin(t)];
   });
+  pts.push([g.bar, cy]);
+  return pts;
 }
 
 /** Points le long d'un arc de cercle, angles comptés depuis la verticale. */
@@ -55,18 +62,14 @@ function arc(cx, cy, r, sweep) {
  * pixel pour pixel le rendu de ce fichier et celui de favicon.svg.
  */
 function strokes() {
-  const { dial: d, letter: L, b, n } = ART;
+  const { dial: d, letter: L, t } = ART;
+  const stem = (t.left + t.right) / 2;
   return [
     { points: arc(d.cx, d.cy, d.r, d.sweep), color: DIM, width: d.width },
     { points: arc(d.cx, d.cy, d.r, d.greenSweep), color: GREEN, width: d.width },
-    { points: [[b.x, L.top], [b.x, L.bottom]], color: WHITE, width: L.width },
-    { points: bowl(b.x, L.top, b.waist, b.upper.rx), color: WHITE, width: L.width },
-    { points: bowl(b.x, b.waist, L.bottom, b.lower.rx), color: WHITE, width: L.width },
-    {
-      points: [[n.left, L.bottom], [n.left, L.top], [n.right, L.bottom], [n.right, L.top]],
-      color: WHITE,
-      width: L.width,
-    },
+    { points: gPoints(), color: WHITE, width: L.width },
+    { points: [[t.left, L.top], [t.right, L.top]], color: WHITE, width: L.width },
+    { points: [[stem, L.top], [stem, L.bottom]], color: WHITE, width: L.width },
   ];
 }
 
@@ -206,7 +209,7 @@ function drawIcon(size, { rounded = true, inset = 0 } = {}) {
 // ------------------------------------------------------------------- SVG
 // Même marque, en vectoriel : c'est l'icône du navigateur.
 function buildSvg() {
-  const { dial: d, letter: L, b, n } = ART;
+  const { dial: d, letter: L, g, t } = ART;
   const rad = (deg) => (deg * Math.PI) / 180;
   const pt = (deg) => [
     (d.cx + d.r * Math.sin(rad(deg))).toFixed(2),
@@ -217,8 +220,11 @@ function buildSvg() {
     const [x1, y1] = pt(sweep);
     return `M ${x0} ${y0} A ${d.r} ${d.r} 0 0 1 ${x1} ${y1}`;
   };
-  const upperRy = ((b.waist - L.top) / 2).toFixed(2);
-  const lowerRy = ((L.bottom - b.waist) / 2).toFixed(2);
+  const cy = (L.top + L.bottom) / 2;
+  const ry = (L.bottom - L.top) / 2;
+  const gx0 = (g.cx + g.rx * Math.cos(rad(-g.open))).toFixed(2);
+  const gy0 = (cy + ry * Math.sin(rad(-g.open))).toFixed(2);
+  const stem = (t.left + t.right) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ART.box} ${ART.box}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -231,10 +237,9 @@ function buildSvg() {
     <path d="${arc(d.sweep)}" stroke="#3d4e63" stroke-width="${d.width}"/>
     <path d="${arc(d.greenSweep)}" stroke="#35d07f" stroke-width="${d.width}"/>
     <g stroke="#eaf0f7" stroke-width="${L.width}">
-      <path d="M ${b.x} ${L.top} V ${L.bottom}"/>
-      <path d="M ${b.x} ${L.top} A ${b.upper.rx} ${upperRy} 0 0 1 ${b.x} ${b.waist}"/>
-      <path d="M ${b.x} ${b.waist} A ${b.lower.rx} ${lowerRy} 0 0 1 ${b.x} ${L.bottom}"/>
-      <path d="M ${n.left} ${L.bottom} V ${L.top} L ${n.right} ${L.bottom} V ${L.top}"/>
+      <path d="M ${gx0} ${gy0} A ${g.rx} ${ry.toFixed(2)} 0 1 0 ${(g.cx + g.rx).toFixed(2)} ${cy.toFixed(2)} H ${g.bar}"/>
+      <path d="M ${t.left} ${L.top} H ${t.right}"/>
+      <path d="M ${stem} ${L.top} V ${L.bottom}"/>
     </g>
   </g>
 </svg>

@@ -79,6 +79,7 @@ const state = {
   outZoneSince: 0,
   displayCents: 0,
   idle: true,
+  grandmaShown: false,   // mamie ne félicite qu'une fois par série de cordes
 };
 
 /* ------------------------------------------------------------------- DOM */
@@ -98,6 +99,7 @@ const el = {
   tuningBtn: document.getElementById('tuningBtn'),
   tuningList: document.getElementById('tuningList'),
   settingsDlg: document.getElementById('settingsDlg'),
+  grandmaDlg: document.getElementById('grandmaDlg'),
   a4Value: document.getElementById('a4Value'),
   a4Range: document.getElementById('a4Range'),
   a4Minus: document.getElementById('a4Minus'),
@@ -185,7 +187,7 @@ function drawGreenZone() {
 
 function buildStrings() {
   state.strings = tuningStrings(getTuning(settings.tuningId));
-  state.tuned.clear();
+  clearTuned();
   if (state.targetIndex >= state.strings.length) state.targetIndex = 0;
 
   const frag = document.createDocumentFragment();
@@ -460,9 +462,29 @@ function markTuned(index) {
   if (state.tuned.has(index)) return;
   state.tuned.add(index);
   renderStrings();
-  if (settings.haptic) navigator.vibrate?.(60);
   const allTuned = state.tuned.size === state.strings.length;
+  if (allTuned && !state.grandmaShown) {
+    // Une corde qui se désaccorde puis revient ne refait pas venir mamie :
+    // il faut un nouvel accordage (ou un autre diapason) pour la revoir.
+    state.grandmaShown = true;
+    if (settings.haptic) navigator.vibrate?.([60, 80, 60, 80, 120]);
+    showGrandma();
+    return;
+  }
+  if (settings.haptic) navigator.vibrate?.(60);
   toast(allTuned ? 'Guitare accordée 🎸' : `Corde ${state.strings[index].number} accordée`);
+}
+
+/** Les six cordes sont justes : mamie lève le pouce. */
+function showGrandma() {
+  if (el.grandmaDlg.open) return;
+  if (el.settingsDlg.open) el.settingsDlg.close();
+  el.grandmaDlg.showModal();
+}
+
+function clearTuned() {
+  state.tuned.clear();
+  state.grandmaShown = false;
 }
 
 function unmarkTuned(index) {
@@ -790,13 +812,17 @@ el.toneBtn.addEventListener('click', async () => {
 });
 
 el.tuningBtn.addEventListener('click', () => el.settingsDlg.showModal());
+// Un tap à côté de la carte ferme aussi la fenêtre de mamie.
+el.grandmaDlg.addEventListener('click', (e) => {
+  if (e.target === el.grandmaDlg) el.grandmaDlg.close();
+});
 
 function setA4(value) {
   settings.a4 = Math.max(415, Math.min(465, Math.round(value)));
   saveSettings();
   el.a4Value.textContent = `${settings.a4} Hz`;
   el.a4Range.value = String(settings.a4);
-  state.tuned.clear();
+  clearTuned();
   renderStrings();
   renderTargetLine();
   if (tuner.isTonePlaying()) {

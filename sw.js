@@ -2,7 +2,7 @@
 // Stratégie « stale-while-revalidate » : réponse immédiate depuis le cache,
 // mise à jour silencieuse en arrière-plan pour la prochaine ouverture.
 
-const CACHE = 'accordeur-v8';
+const CACHE = 'accordeur-v9';
 
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './js/pitch.js',
   './js/notes.js',
   './js/tunings.js',
+  './img/grandma.svg',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

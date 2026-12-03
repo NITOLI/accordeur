@@ -373,6 +373,29 @@ input[type="range"] { width: 100%; margin-top: 12px; accent-color: var(--accent)
 .row-check { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 14px; }
 .row-check input { width: 20px; height: 20px; accent-color: var(--accent); }
 
+/* ---------- Mamie : les six cordes sont justes ---------- */
+
+.grandma {
+  width: min(340px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--accent-dim);
+  border-radius: 24px;
+  background: #0e141c;
+  color: var(--text);
+}
+.grandma::backdrop { background: rgba(4,7,11,.72); backdrop-filter: blur(3px); }
+.grandma-card { padding: 24px 20px 20px; text-align: center; }
+.grandma-pic { display: block; width: min(220px, 70vw); height: auto; margin: 0 auto 14px; }
+.grandma h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; color: var(--accent); }
+.grandma p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.grandma .mic-btn { width: 100%; }
+
+.grandma[open] .grandma-pic { animation: grandma-pop .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes grandma-pop {
+  from { transform: scale(.4) rotate(-12deg); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
 /* ---------- Toast ---------- */
 
 .toast {
@@ -397,6 +420,7 @@ input[type="range"] { width: 100%; margin-top: 12px; accent-color: var(--accent)
 
 @media (prefers-reduced-motion: reduce) {
   .needle, .needle line, .string, .toast { transition: none; }
+  .grandma[open] .grandma-pic { animation: none; }
 }
 
 @media (min-width: 420px) {

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">Mamie aux cheveux blancs qui lève le pouce</title>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#1f4a35"/>
+      <stop offset="1" stop-color="#0e2219"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9dde3"/>
+    </linearGradient>
+    <linearGradient id="cardi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b996dc"/>
+      <stop offset="1" stop-color="#8f6bb8"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="120" cy="120" r="118"/></clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="118" fill="url(#sky)"/>
+  <g clip-path="url(#disc)">
+    <!-- buste : gilet, chemisier, collier -->
+    <path d="M48 250 C50 200 78 184 120 182 C162 184 190 200 192 250 Z" fill="url(#cardi)"/>
+    <path d="M104 182 L120 216 L136 182 Z" fill="#f6f1ea"/>
+    <path d="M120 216 L120 250" stroke="#7b5aa3" stroke-width="2"/>
+    <circle cx="120" cy="228" r="2.6" fill="#f6f1ea"/>
+    <circle cx="120" cy="244" r="2.6" fill="#f6f1ea"/>
+
+    <!-- cou -->
+    <path d="M108 156 L108 180 Q120 190 132 180 L132 156 Z" fill="#eebc9a"/>
+    <path d="M108 170 Q120 178 132 170 L132 160 L108 160 Z" fill="#dca582" opacity=".7"/>
+    <g fill="#f8f4ee">
+      <circle cx="104" cy="184" r="3"/><circle cx="110" cy="188" r="3"/>
+      <circle cx="116" cy="190" r="3"/><circle cx="124" cy="190" r="3"/>
+      <circle cx="130" cy="188" r="3"/><circle cx="136" cy="184" r="3"/>
+    </g>
+
+    <!-- cheveux derrière + chignon -->
+    <circle cx="120" cy="60" r="19" fill="url(#hair)"/>
+    <path d="M110 52 Q120 46 130 52" fill="none" stroke="#c9ced6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M114 66 Q120 62 126 66" fill="none" stroke="#c9ced6" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="120" cy="110" rx="47" ry="45" fill="url(#hair)"/>
+
+    <!-- oreilles -->
+    <ellipse cx="85" cy="122" rx="6" ry="10" fill="#e8b392"/>
+    <ellipse cx="155" cy="122" rx="6" ry="10" fill="#e8b392"/>
+    <circle cx="85" cy="133" r="2.4" fill="#f8f4ee"/>
+    <circle cx="155" cy="133" r="2.4" fill="#f8f4ee"/>
+
+    <!-- visage, fin et allongé -->
+    <path d="M86 112 C86 84 102 76 120 76 C138 76 154 84 154 112 C154 140 140 162 120 164 C100 162 86 140 86 112 Z" fill="#f3c7a6"/>
+
+    <!-- mèches sur le front -->
+    <path d="M82 116 C78 82 98 66 120 66 C142 66 162 82 158 116 C154 98 144 88 128 88 C138 82 120 78 112 86 C102 86 88 96 82 116 Z" fill="url(#hair)"/>
+    <path d="M96 84 Q110 76 126 80" fill="none" stroke="#cfd4db" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M132 84 Q146 88 152 100" fill="none" stroke="#cfd4db" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- sourcils -->
+    <path d="M97 103 Q106 98 114 102" fill="none" stroke="#c4c7cc" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M126 102 Q134 98 143 103" fill="none" stroke="#c4c7cc" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- yeux rieurs + rides -->
+    <g fill="none" stroke="#4a362d" stroke-width="2.4" stroke-linecap="round">
+      <path d="M100 117 Q106 111 112 117"/>
+      <path d="M128 117 Q134 111 140 117"/>
+    </g>
+    <g fill="none" stroke="#c98f6f" stroke-width="1.3" stroke-linecap="round">
+      <path d="M92 114 l-4 -2"/><path d="M92 118 l-4 1"/>
+      <path d="M148 114 l4 -2"/><path d="M148 118 l4 1"/>
+      <path d="M104 151 Q120 158 136 151"/>
+    </g>
+
+    <!-- lunettes -->
+    <g fill="#ffffff" fill-opacity=".12" stroke="#a37b5c" stroke-width="2">
+      <circle cx="106" cy="116" r="11.5"/>
+      <circle cx="134" cy="116" r="11.5"/>
+    </g>
+    <g fill="none" stroke="#a37b5c" stroke-width="2" stroke-linecap="round">
+      <path d="M117.5 115 Q120 112 122.5 115"/>
+      <path d="M94.5 114 L87 112"/>
+      <path d="M145.5 114 L153 112"/>
+    </g>
+
+    <!-- nez, joues, sourire -->
+    <path d="M120 120 Q116 132 121 134" fill="none" stroke="#d39a78" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="99" cy="133" r="7" fill="#f08f8a" opacity=".45"/>
+    <circle cx="141" cy="133" r="7" fill="#f08f8a" opacity=".45"/>
+    <path d="M108 141 Q120 153 132 141 Q120 146 108 141 Z" fill="#a9504c" stroke="#a9504c" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- bras levé et pouce -->
+    <path d="M178 240 Q200 206 192 176" fill="none" stroke="url(#cardi)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M178 172 Q192 180 206 172" fill="none" stroke="#f6f1ea" stroke-width="7" stroke-linecap="round"/>
+    <rect x="171" y="134" width="40" height="38" rx="13" fill="#f3c7a6"/>
+    <g transform="rotate(-8 185 140)">
+      <rect x="176" y="106" width="17" height="38" rx="8.5" fill="#f3c7a6"/>
+      <path d="M179.5 112 Q184.5 108 189.5 112" fill="none" stroke="#e3ad8b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="#d39a78" stroke-width="2" stroke-linecap="round">
+      <path d="M195 144 H210"/><path d="M195 153 H211"/><path d="M195 162 H209"/>
+      <path d="M194 138 Q191 150 195 167"/>
+    </g>
+  </g>
+
+  <!-- étincelles -->
+  <g fill="#35d07f">
+    <path d="M214 82 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+    <path d="M162 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" opacity=".8"/>
+  </g>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#35d07f" stroke-width="3"/>
+</svg>
